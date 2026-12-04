@@ -1,5 +1,7 @@
 # dsh-temp-files
 
+English | [简体中文](README.zh-CN.md)
+
 A DSH plugin that makes "this file is throwaway" an explicit, durable record the
 conversation settles before it ends — mark never deletes, the end-of-turn
 reminder asks, and only your confirmation removes a file.

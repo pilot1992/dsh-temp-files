@@ -1,0 +1,6 @@
+# One Host row: the temporary-file registry, its three agent tools, the
+# end-of-turn reminder, and the routes the composer panel reads and writes.
+# The Client half (client.js) is loaded through dsh.client in package.json.
+- insert:
+    - id: temp-files
+      name: dsh-temp-files

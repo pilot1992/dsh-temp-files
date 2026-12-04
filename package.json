@@ -1,0 +1,65 @@
+{
+  "name": "dsh-temp-files",
+  "version": "0.3.0",
+  "description": "Marks throwaway files the AI is unlikely to reuse, reminds the model to ask about cleaning them before a session goes idle, and shows a global page plus a composer popover for referencing, marking, and cleaning them.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "mcp-alternative",
+    "temporary-files",
+    "cleanup",
+    "file-management"
+  ],
+  "author": "pilot1992",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pilot1992/dsh-temp-files.git"
+  },
+  "homepage": "https://github.com/pilot1992/dsh-temp-files#readme",
+  "bugs": {
+    "url": "https://github.com/pilot1992/dsh-temp-files/issues"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+  },
+  "scripts": {
+    "test": "node --test test/host.test.mjs test/client-render.test.mjs test/policy.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

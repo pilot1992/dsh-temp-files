@@ -89,7 +89,7 @@ call only touches what you approved.
 ## Tools
 
 | Tool | What it does | Key parameters |
-|---|---|---|
+| --- | --- | --- |
 | `temp_files_mark` | Registers existing files as temporary; refreshes an existing mark instead of duplicating it. Never moves or deletes anything. | `paths` (string[], required), `note` (one line, optional) |
 | `temp_files_list` | Lists pending marks — the current project by default, every project with `all` — with display path, note, source (`ai`/`user`) and whether the file still exists. | `all` (boolean), `project` (path) |
 | `temp_files_resolve` | Settles marks you approved: `keep` drops marks and leaves files, `delete` removes files and marks. Refuses when neither `ids`/`paths` nor `all` is given. | `action` (`keep`/`delete`, required), `ids`, `paths`, `all` |
@@ -101,7 +101,7 @@ never reads the registry file directly.
 ## Configuration
 
 | Key | Default | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `remind` | `true` | Queue the end-of-turn reminder while the session owns unhandled marks. |
 | `guidance` | `true` | Publish the model-facing section that explains when marking is appropriate. |
 | `storePath` | `""` | Registry file. Empty means `<DSH_HOME>/temp-files/registry.json`. |
@@ -146,7 +146,7 @@ in-memory records, which are persisted to one JSON file. The browser half
 Host only through those routes.
 
 | File | Responsibility |
-|---|---|
+| --- | --- |
 | `index.js` | Host row: config, registry construction, tool/guidance/reminder/route wiring |
 | `lib/registry.js` | Durable registry, marking, listing, resolving; the deletion loop that consults the policy |
 | `lib/policy.js` | Reads `sandboxPolicy`; the pure `assessDelete` matrix and physical containment |

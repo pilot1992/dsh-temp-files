@@ -73,7 +73,7 @@ Because that check lives in `lib/policy.js` as a pure function
 (`assessDelete`), the whole matrix is unit-tested without a Host.
 
 | check (first match wins) | result |
-|---|---|
+| --- | --- |
 | target is a directory | refused, `code: "directory"` |
 | target is a symbolic link | refused, `code: "symlink"` |
 | no policy service / policy has no mode | allowed **only** inside the session working directory; otherwise `code: "policy-unavailable"` (no working directory is also a refusal) |
@@ -107,7 +107,7 @@ Two details make the boundary hold in practice:
 ## Where the data lives
 
 | What | Where |
-|---|---|
+| --- | --- |
 | Marks | one JSON file, by default `<DSH_HOME>/temp-files/registry.json` (`storePath` overrides it) |
 | File format | `{ "version": 1, "files": [ { id, path, project, note, source, sessionId, createdAt, updatedAt } ] }` |
 | Panel state | fetched from the plugin's own HTTP routes; the open panel caches the last frame in browser memory only |
@@ -139,7 +139,7 @@ file stay exactly as they were.
 ## Surfaces
 
 | Surface | Where | What it can do |
-|---|---|---|
+| --- | --- | --- |
 | Composer popover | the 「临时文件」 pill beside the composer; portaled above it, so it covers the conversation without changing the layout | scope switch (this project / all projects), per-project collapse, mark by hand, reference a path into the composer, keep, delete after a second click |
 | Global page | sidebar panel list, beside Plugins | every mark on the machine grouped by project, same actions plus copy-path, and a manual form that files the mark under the project directory you type |
 
@@ -150,7 +150,7 @@ when the model or the user makes one, not between frames.
 ## Failure codes
 
 | code | meaning |
-|---|---|
+| --- | --- |
 | `directory` | the target is a directory; directories are never auto-deleted |
 | `symlink` | the target is a symbolic link; refused so neither link nor target is touched |
 | `read-only` | the session's file policy forbids writing anything |
